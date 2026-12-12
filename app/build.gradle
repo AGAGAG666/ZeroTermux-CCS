@@ -415,7 +415,7 @@ clean {
 // 产物由 AGAGAG666/cc-switch 的 Android CI 交叉编译产生，按 tag + SHA-256 钉死。
 // 原生可执行和 Web 包不入库，构建时准备到 app/ccs-artifacts/ 并校验。
 // Release pins also support verified same-commit CI inputs before publication.
-ext.ccsArtifactTag = "ccs-ci-9a6441fb"
+ext.ccsArtifactTag = "ccs-ci-28baec75"
 ext.ccsArtifacts = [
     [
         name    : "libccsidecar.so",
@@ -426,8 +426,8 @@ ext.ccsArtifacts = [
     [
         name    : "ccs-web.zip",
         dest    : "ccs-artifacts/assets/ccs-web.zip",
-        sha256  : "2b2881c198497b5409e50f22e790955da7ffc073ee73627b526f5eeb998e763c",
-        size    : 3315335L
+        sha256  : "281ecfa25b0051d48efa1b8e51ff1d335fcb4fbdf5e1d9f5fcb02d79cf7d8ebd",
+        size    : 3315532L
     ]
 ]
 
