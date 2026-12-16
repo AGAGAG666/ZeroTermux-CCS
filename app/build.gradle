@@ -120,6 +120,11 @@ android {
     }
 
     defaultConfig {
+        javaCompileOptions {
+            annotationProcessorOptions {
+                arguments += ["room.schemaLocation": "$projectDir/schemas"]
+            }
+        }
         minSdkVersion project.properties.minSdkVersion.toInteger()
         targetSdkVersion project.properties.targetSdkVersion.toInteger()
         // ZeroTermux modify {@
@@ -333,6 +338,8 @@ dependencies {
     implementation files('libs/commons-codec-1.10-rep.jar')
     def room_version = "2.6.1"  // 使用稳定的版本
     implementation "androidx.room:room-runtime:$room_version"
+    // Room 2.6.1 的注解处理走 Java
+    annotationProcessor "androidx.room:room-compiler:$room_version"
     implementation "androidx.room:room-ktx:$room_version"  // Kotlin 扩展
     implementation "androidx.biometric:biometric-ktx:1.2.0-alpha05"
     // @}
@@ -415,19 +422,19 @@ clean {
 // 产物由 AGAGAG666/cc-switch 的 Android CI 交叉编译产生，按 tag + SHA-256 钉死。
 // 原生可执行和 Web 包不入库，构建时准备到 app/ccs-artifacts/ 并校验。
 // Release pins also support verified same-commit CI inputs before publication.
-ext.ccsArtifactTag = "ccs-ci-28baec75"
+ext.ccsArtifactTag = "ccs-ci-5040ae8f"
 ext.ccsArtifacts = [
     [
         name    : "libccsidecar.so",
         dest    : "ccs-artifacts/jniLibs/arm64-v8a/libccsidecar.so",
-        sha256  : "879cccbba4ea580f89fdd9477f04b1ea714ff0ad623dad0e892b5916f7c73ef8",
-        size    : 25888216L
+        sha256  : "0ee1679c47a56f02a74298ea387ce225fd2a14cbbe7e819e57b6cf01ebcaaa99",
+        size    : 29946448L
     ],
     [
         name    : "ccs-web.zip",
         dest    : "ccs-artifacts/assets/ccs-web.zip",
-        sha256  : "281ecfa25b0051d48efa1b8e51ff1d335fcb4fbdf5e1d9f5fcb02d79cf7d8ebd",
-        size    : 3315532L
+        sha256  : "06f4d11c7c8a7014b18c5ec4c95c65649d04cc2c5d1f2c825e4cfe1a19fd91b8",
+        size    : 3807140L
     ]
 ]
 
