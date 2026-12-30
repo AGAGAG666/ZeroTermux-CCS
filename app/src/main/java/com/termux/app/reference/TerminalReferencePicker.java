@@ -8,6 +8,7 @@ import android.content.pm.ProviderInfo;
 import android.content.res.AssetFileDescriptor;
 import android.database.Cursor;
 import android.graphics.BitmapFactory;
+import android.media.MediaMetadataRetriever;
 import android.net.Uri;
 import android.os.Environment;
 import android.provider.MediaStore;
@@ -26,35 +27,33 @@ public final class TerminalReferencePicker {
     public interface Callback { void onPicked(File file); }
 
     private final Activity activity;
-    private final boolean imagesOnly;
+    private final boolean mediaOnly;
     private final Callback callback;
     private volatile boolean active = true;
     private android.app.AlertDialog confirmation;
 
-    public TerminalReferencePicker(Activity activity, boolean imagesOnly, Callback callback) {
+    public TerminalReferencePicker(Activity activity, boolean mediaOnly, Callback callback) {
         this.activity = activity;
-        this.imagesOnly = imagesOnly;
+        this.mediaOnly = mediaOnly;
         this.callback = callback;
     }
 
     public void show() {
-        if (imagesOnly) {
-            Intent gallery = new Intent(Intent.ACTION_PICK)
-                .setDataAndType(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, "image/*");
+        if (mediaOnly) {
             try {
-                activity.startActivityForResult(gallery, REQUEST);
+                activity.startActivityForResult(new Intent(MediaStore.ACTION_PICK_IMAGES), REQUEST);
                 return;
             } catch (ActivityNotFoundException ignored) {
-                // Some devices provide only GET_CONTENT for photos.
+                // Devices without the system photo picker use GET_CONTENT below.
             } catch (SecurityException e) {
                 fail();
                 return;
             }
         }
-        Intent get = new Intent(Intent.ACTION_GET_CONTENT).addCategory(Intent.CATEGORY_OPENABLE)
-            .setType(imagesOnly ? "image/*" : "*/*");
+        Intent get = new Intent(Intent.ACTION_GET_CONTENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*");
+        if (mediaOnly) get.putExtra(Intent.EXTRA_MIME_TYPES, new String[]{"image/*", "video/*"});
         try {
-            activity.startActivityForResult(imagesOnly ? get : Intent.createChooser(get,
+            activity.startActivityForResult(mediaOnly ? get : Intent.createChooser(get,
                 activity.getString(R.string.terminal_reference_manager)), REQUEST);
         } catch (ActivityNotFoundException | SecurityException e) {
             fail();
@@ -146,7 +145,7 @@ public final class TerminalReferencePicker {
             try (InputStream in = fd.createInputStream()) {
                 File copy = ReferenceCopy.save(cacheRoot(), name, ext, in, () -> active);
                 try { return check(copy); }
-                catch (IOException e) { ReferenceCopy.discard(copy); throw e; }
+                catch (IOException | RuntimeException e) { ReferenceCopy.discard(copy); throw e; }
             }
         }
     }
@@ -157,11 +156,20 @@ public final class TerminalReferencePicker {
 
     private File check(File f) throws IOException {
         if (!active || !TerminalReferencePath.isReadableFile(f)) throw new IOException();
-        if (imagesOnly) {
-            BitmapFactory.Options options = new BitmapFactory.Options();
-            options.inJustDecodeBounds = true;
-            BitmapFactory.decodeFile(f.getPath(), options);
-            if (options.outWidth <= 0 || options.outHeight <= 0) throw new IOException();
+        if (!mediaOnly) return f;
+
+        BitmapFactory.Options options = new BitmapFactory.Options();
+        options.inJustDecodeBounds = true;
+        BitmapFactory.decodeFile(f.getPath(), options);
+        if (options.outWidth > 0 && options.outHeight > 0) return f;
+
+        MediaMetadataRetriever metadata = new MediaMetadataRetriever();
+        try {
+            metadata.setDataSource(f.getPath());
+            if (metadata.extractMetadata(MediaMetadataRetriever.METADATA_KEY_HAS_VIDEO) == null)
+                throw new IOException();
+        } finally {
+            metadata.release();
         }
         return f;
     }

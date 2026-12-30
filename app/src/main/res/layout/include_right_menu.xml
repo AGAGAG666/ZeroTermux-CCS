@@ -109,12 +109,12 @@
                         android:text="@string/terminal_reference_add_file"
                         android:textColor="@color/color_ffffff" />
                     <Button
-                        android:id="@+id/terminal_add_image"
+                        android:id="@+id/terminal_add_media"
                         style="?android:attr/buttonBarButtonStyle"
                         android:layout_width="0dp"
                         android:layout_height="48dp"
                         android:layout_weight="1"
-                        android:text="@string/terminal_reference_add_image"
+                        android:text="@string/terminal_reference_add_media"
                         android:textColor="@color/color_ffffff" />
                 </LinearLayout>
                 <LinearLayout

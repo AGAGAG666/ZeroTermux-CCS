@@ -2047,7 +2047,7 @@ cd ~ &amp;&amp; pkg update -y \n
     <string name="ccs_web_port_invalid">Enter a Web port from 1024 to 65535</string>
     <string name="ccs_web_port_saved">Web port saved. Reopen CC Switch to apply</string>
     <string name="terminal_reference_add_file">Add file</string>
-    <string name="terminal_reference_add_image">Add image</string>
+    <string name="terminal_reference_add_media">Add media</string>
     <string name="terminal_reference_manager">Choose a file manager</string>
     <string name="terminal_reference_invalid">Cannot read the selected item.</string>
     <string name="terminal_reference_copy">Selected item has no direct path; using a cached copy.</string>

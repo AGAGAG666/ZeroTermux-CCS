@@ -2967,12 +2967,12 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
         }
     }
 
-    private void pickTerminalReference(boolean imagesOnly) {
+    private void pickTerminalReference(boolean mediaOnly) {
         if (mTerminalReferencePicker != null) return;
         final TerminalSession session = getCurrentSession();
         if (session == null || !session.isRunning() || session.getEmulator() == null) return;
         final int generation = mTerminalReferenceGeneration;
-        mTerminalReferencePicker = new com.termux.app.reference.TerminalReferencePicker(this, imagesOnly, file -> {
+        mTerminalReferencePicker = new com.termux.app.reference.TerminalReferencePicker(this, mediaOnly, file -> {
             if (generation != mTerminalReferenceGeneration) return;
             mTerminalReferencePicker = null;
             if (isFinishing() || isDestroyed() || getCurrentSession() != session || !session.isRunning() || session.getEmulator() == null
@@ -2985,7 +2985,7 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
 
     private void initListener() {
         findViewById(R.id.terminal_add_file).setOnClickListener(v -> pickTerminalReference(false));
-        findViewById(R.id.terminal_add_image).setOnClickListener(v -> pickTerminalReference(true));
+        findViewById(R.id.terminal_add_media).setOnClickListener(v -> pickTerminalReference(true));
         mTerminalView.getTextSelectionCursorControllerView().setAddCommend(edit -> {
             if (!TextUtils.isEmpty(edit)) {
                 UUtils.showMsg(UUtils.getString(R.string.add_commend_msg_ok));

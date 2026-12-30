@@ -2039,7 +2039,7 @@
     <string name="ccs_web_port_invalid">请输入 1024 到 65535 之间的 Web 端口</string>
     <string name="ccs_web_port_saved">Web 端口已保存，重新打开 CC Switch 后生效</string>
     <string name="terminal_reference_add_file">添加文件</string>
-    <string name="terminal_reference_add_image">添加图片</string>
+    <string name="terminal_reference_add_media">添加媒体</string>
     <string name="terminal_reference_manager">选择文件管理器</string>
     <string name="terminal_reference_invalid">无法读取所选文件。</string>
     <string name="terminal_reference_copy">所选文件没有可用的直接路径，已引用缓存副本。</string>
